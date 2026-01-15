@@ -1,0 +1,14 @@
+# Basketball News Digest App Dependencies
+requests>=2.31.0          # HTTP client for API calls
+pyyaml>=6.0               # Config file parsing
+python-dotenv>=1.0.0      # Environment variables
+jinja2>=3.1.0             # Email templating
+beautifulsoup4>=4.12.0    # Web scraping for NBL
+lxml>=5.0.0               # HTML parser for BeautifulSoup
+feedparser>=6.0.0         # RSS feed parsing
+schedule>=1.2.0           # Alternative to cron for scheduling
+
+# Testing (optional)
+pytest>=7.4.0
+pytest-mock>=3.12.0
+responses>=0.24.0

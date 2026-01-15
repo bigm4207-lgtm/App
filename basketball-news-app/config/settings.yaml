@@ -1,0 +1,102 @@
+# Basketball News Digest App - Configuration
+app:
+  name: Basketball News Digest
+  timezone: UTC
+  digest_time: "08:00"  # When to send daily digest (24h format)
+
+email:
+  smtp_server: smtp.gmail.com
+  smtp_port: 587
+  use_tls: true
+  # These are loaded from environment variables
+  # sender_email: ${EMAIL_ADDRESS}
+  # recipient_email: ${RECIPIENT_EMAIL}
+
+apis:
+  balldontlie:
+    base_url: https://api.balldontlie.io/v1
+    rate_limit: 30  # requests per minute
+
+  nbl_scraper:
+    base_url: https://nbl.com.au
+    scores_path: /scores
+    backup_url: https://www.flashscore.com.au/basketball/australia/nbl
+
+  newsapi:
+    base_url: https://newsapi.org/v2
+    # api_key loaded from environment
+
+  rss_feeds:
+    - name: ESPN NBA
+      url: https://www.espn.com/espn/rss/nba/news
+    - name: NBA.com
+      url: https://www.nba.com/rss/nba_rss.xml
+
+content:
+  leagues:
+    - NBA
+    - NBL
+
+  news_categories:
+    - trade
+    - injury
+    - playoff
+    - signing
+    - suspension
+    - milestone
+
+  max_news_items: 10
+  include_scores: true
+  days_lookback: 1  # How many days back to fetch scores
+
+news_filter:
+  keywords:
+    trade:
+      - trade
+      - traded
+      - trading
+      - deal
+      - acquisition
+      - sign-and-trade
+    injury:
+      - injury
+      - injured
+      - out indefinitely
+      - surgery
+      - torn
+      - sprain
+      - fracture
+      - concussion
+      - sidelined
+    playoff:
+      - playoff
+      - playoffs
+      - postseason
+      - finals
+      - championship
+      - eliminated
+      - clinch
+      - series
+    signing:
+      - signs
+      - signed
+      - contract
+      - extension
+      - free agent
+      - max deal
+      - re-sign
+    suspension:
+      - suspended
+      - suspension
+      - fined
+      - ejected
+      - banned
+    milestone:
+      - record
+      - milestone
+      - historic
+      - all-time
+      - career-high
+      - triple-double
+
+  minimum_relevance_score: 0.4
